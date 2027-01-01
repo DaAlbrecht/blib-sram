@@ -1,6 +1,7 @@
 package io.hammerhead.blibsram.extension
 
 import android.util.Log
+import io.hammerhead.blibsram.BuildConfig
 import io.hammerhead.karooext.KarooSystemService
 import io.hammerhead.karooext.extension.KarooExtension
 import io.hammerhead.karooext.models.PerformHardwareAction
@@ -17,7 +18,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.retry
 
-class BlibSramExtension : KarooExtension("blibSram", "1.0") {
+class BlibSramExtension : KarooExtension("blibSram", BuildConfig.VERSION_NAME) {
 
     companion object {
         private const val TAG = "BlibSramExtension"
