@@ -96,14 +96,26 @@ jobs:
           name: unsigned-apk
           path: unsigned
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android Build Tools
         shell: bash
         run: |
           set -euo pipefail
-          sdkmanager "build-tools;34.0.0"
+
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/34.0.0"
+
+          if [[ ! -x "$BUILD_TOOLS/apksigner" ]]; then
+            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+
+            if [[ ! -x "$SDKMANAGER" ]]; then
+              echo "::error::sdkmanager not found at $SDKMANAGER"
+              exit 1
+            fi
+
+            # Process substitution, so pipefail ignores the exit status of `yes`
+            "$SDKMANAGER" "build-tools;34.0.0" < <(yes)
+          fi
+
+          test -x "$BUILD_TOOLS/apksigner"
 
       - name: Sign and verify APK
         shell: bash
@@ -213,6 +225,7 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
