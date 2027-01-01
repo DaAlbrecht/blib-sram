@@ -74,7 +74,7 @@ jobs:
           fi
 
       - name: Upload unsigned APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: unsigned-apk
           path: app/build/outputs/apk/release/app-release-unsigned.apk
@@ -91,7 +91,7 @@ jobs:
 
     steps:
       - name: Download unsigned APK
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: unsigned-apk
           path: unsigned
@@ -198,7 +198,7 @@ jobs:
           ls -lh "$SIGNED"
 
       - name: Upload signed APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: signed-apk
           path: dist/*.apk
@@ -217,7 +217,7 @@ jobs:
 
     steps:
       - name: Download signed APK
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: signed-apk
           path: dist
